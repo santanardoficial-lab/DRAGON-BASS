@@ -304,7 +304,7 @@ struct Content : juce::Component, juce::Timer {
     juce::OwnedArray<juce::Slider> sliders; juce::OwnedArray<APVTS::SliderAttachment> sa;
     juce::OwnedArray<juce::ToggleButton> toggles; juce::OwnedArray<APVTS::ButtonAttachment> ba;
     juce::OwnedArray<juce::ComboBox> combos; juce::OwnedArray<APVTS::ComboBoxAttachment> ca;
-    juce::TextButton btn[3];
+  juce::ToggleButton step[16]; juce::ComboBox presets; juce::TextButton btn[3];
     std::unique_ptr<juce::FileChooser> chooser; std::vector<std::pair<juce::String, juce::Rectangle<int>>> labels;
 
     void knob (const juce::String& id, int cx, int cy, int size) {
