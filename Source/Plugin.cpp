@@ -304,7 +304,7 @@ struct Content : juce::Component, juce::Timer {
     juce::OwnedArray<juce::Slider> sliders; juce::OwnedArray<APVTS::SliderAttachment> sa;
     juce::OwnedArray<juce::ToggleButton> toggles; juce::OwnedArray<APVTS::ButtonAttachment> ba;
     juce::OwnedArray<juce::ComboBox> combos; juce::OwnedArray<APVTS::ComboBoxAttachment> ca;
-    juce::ToggleButton step[16]; juce::ComboBox presets; juce::TextButton btn[3] {{"SAVE"}, {"LOAD"}, {"RESET"}};
+    juce::TextButton btn[3];
     std::unique_ptr<juce::FileChooser> chooser; std::vector<std::pair<juce::String, juce::Rectangle<int>>> labels;
 
     void knob (const juce::String& id, int cx, int cy, int size) {
@@ -321,7 +321,7 @@ struct Content : juce::Component, juce::Timer {
     Content (Processor& pr) : proc (pr), keys (pr.keyboard, juce::MidiKeyboardComponent::horizontalKeyboard) {
         const int top[6] = {523, 668, 812, 961, 1113, 1264};
         const char* topId[6] = {"tune","cut","res","env","dec","acc"};
-        for (int i = 0; i < 6; ++i) knob (topId[i], top[i], 88, 68);
+        for (int i = 0; i < 6; ++i) knob (topId[i], top[i], 88, 68);for (int i = 0; i < 3; ++i) btn[i].setButtonText (juce::StringArray {"SAVE", "LOAD", "RESET"}[i]);
         knob ("oct", 122, 486, 92); knob ("subv", 331, 486, 84); knob ("vol", 553, 486, 92); knob ("vrate", 763, 488, 80);
         knob ("vamt", 929, 488, 80); knob ("drive", 1138, 488, 80); knob ("dmix", 1548, 484, 84); knob ("shift", 425, 252, 120);
         combo (dist, {1224,440,172,28}, {"Germanio","Silicio","Tube","Soft Clip","Hard Clip","Analogico"});
